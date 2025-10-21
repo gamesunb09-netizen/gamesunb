@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: Qual Profissão do Futuro Combina com Você?</title>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to right, #ffecd2, #fcb69f);
+    color: #333;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 { color: #ff5722; }
+  .quiz-container { max-width: 600px; margin: auto; background: #fff3f0; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+  .question { font-weight: bold; margin-bottom: 15px; }
+  .options button { display: block; margin: 10px auto; padding: 10px 20px; border: none; border-radius: 10px; background: #ff7043; color: white; cursor: pointer; font-size: 16px; transition: 0.3s; }
+  .options button:hover { background: #ff5722; }
+  .result { font-size: 22px; font-weight: bold; margin-top: 20px; color: #d84315; }
+</style>
+</head>
+<body>
+  <h1>Qual Profissão do Futuro Combina com Você?</h1>
+  <div class="quiz-container">
+    <div id="quiz"></div>
+    <button id="nextBtn" style="display:none; margin-top:20px;">Próxima</button>
+    <div id="result" class="result"></div>
+  </div>
+
+<script>
+const quizData = [
+  {
+    question: "1. Quando surge uma nova tecnologia, o que você faz?",
+    options: [
+      {text: "Testo na hora e exploro novidades!", score: "UX"},
+      {text: "Fico curioso, mas vejo se é útil.", score: "Saúde"},
+      {text: "Penso em como isso ajuda as pessoas.", score: "Saúde"},
+      {text: "Penso em como foi criada e programada.", score: "IA"},
+      {text: "Penso em como isso pode virar negócio.", score: "Gestão"}
+    ]
+  },
+  {
+    question: "2. O que você mais valoriza no trabalho?",
+    options: [
+      {text: "Liberdade e criatividade", score: "UX"},
+      {text: "Estabilidade e propósito", score: "Saúde"},
+      {text: "Inovação e impacto social", score: "IA"},
+      {text: "Desafios técnicos e aprendizado", score: "IA"},
+      {text: "Crescimento e liderança", score: "Gestão"}
+    ]
+  },
+  {
+    question: "3. Qual dessas frases combina mais com você?",
+    options: [
+      {text: "Gosto de criar coisas novas.", score: "UX"},
+      {text: "Quero ajudar pessoas com o que faço.", score: "Saúde"},
+      {text: "Amo resolver problemas com lógica.", score: "IA"},
+      {text: "Quero entender o futuro e como ele funciona.", score: "IA"},
+      {text: "Gosto de planejar e fazer as coisas acontecerem.", score: "Gestão"}
+    ]
+  },
+  {
+    question: "4. Como você imagina o trabalho do futuro?",
+    options: [
+      {text: "Totalmente digital e criativo", score: "UX"},
+      {text: "Automatizado, mas com foco humano", score: "Saúde"},
+      {text: "Baseado em dados e inteligência artificial", score: "IA"},
+      {text: "Com sustentabilidade e propósito", score: "IA"},
+      {text: "Com empresas flexíveis e líderes inspiradores", score: "Gestão"}
+    ]
+  },
+  {
+    question: "5. Se pudesse escolher uma ferramenta para dominar, seria:",
+    options: [
+      {text: "Software de design ou impressora 3D", score: "UX"},
+      {text: "Ferramentas de saúde digital ou IA aplicada à medicina", score: "Saúde"},
+      {text: "Linguagem de programação", score: "IA"},
+      {text: "Painel de energia solar ou biotecnologia", score: "IA"},
+      {text: "Plataforma de negócios digitais", score: "Gestão"}
+    ]
+  },
+  {
+    question: "6. O que você prefere aprender?",
+    options: [
+      {text: "Design de interfaces e experiências", score: "UX"},
+      {text: "Tecnologias de saúde e bem-estar", score: "Saúde"},
+      {text: "Algoritmos e inteligência artificial", score: "IA"},
+      {text: "Soluções ecológicas e sustentáveis", score: "IA"},
+      {text: "Gestão de equipes e inovação", score: "Gestão"}
+    ]
+  },
+  {
+    question: "7. Com quem você prefere trabalhar?",
+    options: [
+      {text: "Criativos e designers", score: "UX"},
+      {text: "Profissionais de saúde e bem-estar", score: "Saúde"},
+      {text: "Engenheiros e cientistas de dados", score: "IA"},
+      {text: "Pesquisadores ambientais", score: "IA"},
+      {text: "Empreendedores e líderes de equipe", score: "Gestão"}
+    ]
+  },
+  {
+    question: "8. Qual resultado você quer do seu trabalho?",
+    options: [
+      {text: "Criar experiências incríveis para pessoas", score: "UX"},
+      {text: "Melhorar a vida das pessoas", score: "Saúde"},
+      {text: "Resolver problemas complexos com tecnologia", score: "IA"},
+      {text: "Proteger o planeta e inovar em sustentabilidade", score: "IA"},
+      {text: "Liderar e transformar empresas", score: "Gestão"}
+    ]
+  }
+];
+
+let currentQuestion = 0;
+let scores = {UX:0, Saúde:0, IA:0, Gestão:0};
+
+const quizEl = document.getElementById('quiz');
+const nextBtn = document.getElementById('nextBtn');
+const resultEl = document.getElementById('result');
+
+function showQuestion() {
+  const q = quizData[currentQuestion];
+  quizEl.innerHTML = `<div class="question">${q.question}</div><div class="options">${q.options.map((opt, i) => `<button onclick="selectOption('${opt.score}')">${opt.text}</button>`).join('')}</div>`;
+}
+
+function selectOption(score) {
+  scores[score]++;
+  nextBtn.style.display = "block";
+}
+
+nextBtn.addEventListener('click', () => {
+  currentQuestion++;
+  nextBtn.style.display = "none";
+  if(currentQuestion < quizData.length){
+    showQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showResult() {
+  quizEl.innerHTML = '';
+  nextBtn.style.display = "none";
+  let maxScore = 0;
+  let profession = '';
+  for (let key in scores) {
+    if (scores[key] > maxScore) {
+      maxScore = scores[key];
+      profession = key;
+    }
+  }
+  let description = '';
+  switch(profession){
+    case 'UX':
+      description = 'Você combina com **Designer de Experiência (UX/UI) ou Criador de Conteúdo Digital**! Criatividade e inovação são suas maiores forças.';
+      break;
+    case 'Saúde':
+      description = 'Você combina com **Especialista em Saúde e Bem-Estar Digital**! Sua empatia e cuidado com as pessoas são impressionantes.';
+      break;
+    case 'IA':
+      description = 'Você combina com **Engenheiro de Inteligência Artificial ou Cientista de Dados**! Você adora lógica, tecnologia e desafios complexos.';
+      break;
+    case 'Gestão':
+      description = 'Você combina com **Gestor de Inovação ou Empreendedor Digital**! Liderança, estratégia e visão de futuro são seus pontos fortes.';
+      break;
+  }
+  resultEl.innerHTML = description;
+}
+
+showQuestion();
+</script>
+</body>
+</html>
